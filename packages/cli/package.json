@@ -1,0 +1,19 @@
+{
+  "name": "@aim/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "aim": "./dist/bin.js"
+  },
+  "dependencies": {
+    "@aim/core": "workspace:*",
+    "@aim/plugin-im": "workspace:*",
+    "@aim/plugin-transport-p2p": "workspace:*",
+    "@aim/protocol": "workspace:*",
+    "cordis": "^4.0.0-rc.15"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}

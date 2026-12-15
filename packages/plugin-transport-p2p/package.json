@@ -1,0 +1,21 @@
+{
+  "name": "@aim/plugin-transport-p2p",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@aim/core": "workspace:*",
+    "@aim/protocol": "workspace:*",
+    "@number0/iroh": "^1.2.0",
+    "cordis": "^4.0.0-rc.15"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}
