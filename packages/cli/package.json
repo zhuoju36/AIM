@@ -8,8 +8,10 @@
   },
   "dependencies": {
     "@aim/core": "workspace:*",
+    "@aim/plugin-ai": "workspace:*",
     "@aim/plugin-im": "workspace:*",
     "@aim/plugin-transport-p2p": "workspace:*",
+    "@aim/plugin-web": "workspace:*",
     "@aim/protocol": "workspace:*",
     "cordis": "^4.0.0-rc.15"
   },

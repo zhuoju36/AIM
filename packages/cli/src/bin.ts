@@ -26,7 +26,8 @@ async function main() {
 
 Usage:
   aim init [--data <dir>]                      Initialize local node identity & store
-  aim daemon [--data <dir>] [--preset n0|minimal]  Start P2P listener & print signed AgentCard
+  aim daemon [--data <dir>] [--preset n0|minimal] [--web <port>] [--name <name>]
+                                               Start P2P listener, AI agent & Web console
   aim add --card '<json>' [--data <dir>]       Verify & add contact from peer AgentCard
   aim send --peer <id> --text '<msg>' [--mode agent|human] [--data <dir>]
   aim threads [--data <dir>]                   List local threads
@@ -45,8 +46,32 @@ Usage:
   if (cmd === 'daemon') {
     const name = parseArg(args, '--name') ?? 'AIM-Node'
     const bio = parseArg(args, '--bio') ?? 'Cordis P2P Agent Node'
-    const { host, ticket } = await startLocalNode({ dataDir, preset })
-    const card = host.ctx.im.createLocalCard(name, bio, ['im.chat.v1', 'im.propose.v1'])
+    const webPortRaw = parseArg(args, '--web')
+    const webPort = webPortRaw !== undefined ? Number(webPortRaw) : 3721
+    const baseUrl = parseArg(args, '--ai-url') ?? process.env['AIM_AI_BASE_URL']
+    const apiKey = parseArg(args, '--ai-key') ?? process.env['AIM_AI_API_KEY']
+    const model = parseArg(args, '--ai-model') ?? process.env['AIM_AI_MODEL']
+
+    const { host, ticket, webUrl } = await startLocalNode({
+      dataDir,
+      preset,
+      displayName: name,
+      bio,
+      webPort,
+      aiConfig: {
+        displayName: name,
+        enabled: Boolean(apiKey || baseUrl),
+        autoReply: true,
+        ...(baseUrl ? { baseUrl } : {}),
+        ...(apiKey ? { apiKey } : {}),
+        ...(model ? { model } : {}),
+      },
+    })
+    const card = host.ctx.im.createLocalCard(name, bio, [
+      'im.chat.v1',
+      'im.propose.v1',
+      'im.approval.v1',
+    ])
 
     host.ctx.on('im/message', (msg, thread) => {
       if (msg.direction === 'inbound') {
@@ -62,6 +87,9 @@ Usage:
     console.log('Node online:')
     console.log('  nodeId:', host.nodeId)
     console.log('  ticket:', ticket)
+    if (webUrl) {
+      console.log('  webConsole:', webUrl)
+    }
     console.log('  card:', JSON.stringify(card))
 
     await new Promise<void>((resolve) => {

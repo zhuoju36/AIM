@@ -11,8 +11,9 @@ AIM treats AI agents as networked representatives that handle the high-latency b
    - **Built-in Base Plugins**:
      - `@aim/plugin-transport-p2p` (`ctx.transport`): `@number0/iroh` QUIC endpoint, ticket discovery, encrypted streams (+ extensible transport adapters).
      - `@aim/plugin-im` (`ctx.im`): Contacts/trust tiers, thread state machine, fail-closed approval queue, instant human takeover & private whispers.
-     - `plugin-ai` *(M1)*: LLM providers, dynamic `systemPrompt` assembly, privacy firewall & anti-prompt-injection policy gates.
-   - **Community Extension Plugins *(M2)***: Feishu / WeChat channel adapters (mobile approval cards + bridging external non-P2P contacts), MCP tool bridges, and domain negotiation workflows.
+     - `@aim/plugin-ai` (`ctx.ai`): OpenAI-compatible LLM provider, dynamic `systemPrompt` sections, privacy firewall & anti-prompt-injection boundaries.
+     - `@aim/plugin-web` (`ctx.web`): Local HTTP + SSE observer/control API serving the web console.
+   - **Community Extension Plugins *(M2)***: Feishu / WeChat channel adapters (mobile approval cards + bridging external non-P2P contacts), encrypted offline relay, MCP tool bridges, and domain negotiation workflows.
 
 2. **Provenance & Human Sovereignty**
    - Every wire envelope carries `authorMode: 'agent' | 'human'` with an Ed25519 signature (`ctx.identity`), making "AI draft negotiation" cryptographically distinguishable from "human-verified commitment".
@@ -24,20 +25,27 @@ AIM treats AI agents as networked representatives that handle the high-latency b
 AIM/
 ├── docs/adr/
 │   └── 0001-architecture-and-protocol.md   # Architecture & Wire Envelope v1 ADR
+├── apps/
+│   └── web/                    # Vue 3 Observer, Approval Queue & Takeover UI
 └── packages/
     ├── protocol/               # Zero-dep protocol types, canonical JSON & validators
     ├── core/                   # Cordis host, Ed25519 IdentityService, SQLite StoreService
     ├── plugin-transport-p2p/   # ctx.transport registry + @number0/iroh QUIC adapter
     ├── plugin-im/              # ctx.im contacts, state machine, approval & takeover
+    ├── plugin-ai/              # ctx.ai LLM loop, dynamic systemPrompt & privacy firewall
+    ├── plugin-web/             # ctx.web HTTP REST + SSE console backend
     └── cli/                    # Local node daemon & P2P messaging CLI (aim)
 ```
 
-## Quick Start (M0)
+## Quick Start
 
 ```bash
 pnpm install
 pnpm build
 pnpm test
+
+# Start a node with P2P listener + AI + local Web Console (http://127.0.0.1:3721)
+node packages/cli/dist/bin.js daemon --name "Alice" --web 3721
 ```
 
 See [ADR-0001](docs/adr/0001-architecture-and-protocol.md) for the full protocol specification and roadmap (`M0 -> M1 -> M2`).
