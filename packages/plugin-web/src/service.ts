@@ -141,6 +141,7 @@ export class WebConsoleService extends Service {
       this.sseClients.clear()
       await new Promise<void>((resolve) => {
         server.close(() => resolve())
+        server.closeAllConnections?.()
       })
       this.server = null
     }

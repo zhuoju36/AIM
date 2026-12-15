@@ -1,5 +1,8 @@
 node_modules/
 dist/
+stage/
+release/
+packager-tmp/
 *.tsbuildinfo
 .aim/
 *.db

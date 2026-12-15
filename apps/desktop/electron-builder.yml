@@ -1,0 +1,66 @@
+appId: io.github.zhuoju36.aim
+productName: AIM
+copyright: Copyright © 2026 AIM Contributors (MIT)
+
+directories:
+  app: stage/app
+  buildResources: build
+  output: release
+
+asar: true
+
+extraResources:
+  - from: stage/resources/daemon
+    to: daemon
+    filter:
+      - '**/*'
+  - from: stage/resources/web
+    to: web
+    filter:
+      - '**/*'
+
+artifactName: '${productName}-${version}-${os}-${arch}.${ext}'
+
+publish:
+  - provider: github
+    owner: zhuoju36
+    repo: AIM
+    releaseType: prerelease
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch:
+        - arm64
+    - target: zip
+      arch:
+        - arm64
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  include: build/installer.nsh
+
+linux:
+  icon: build/icon.png
+  category: Network
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: tar.gz
+      arch:
+        - x64

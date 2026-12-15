@@ -23,10 +23,14 @@ AIM treats AI agents as networked representatives that handle the high-latency b
 
 ```text
 AIM/
+├── .github/workflows/
+│   ├── ci.yml                  # Multi-OS build, test & desktop staging verification
+│   └── nightly-desktop.yml     # Nightly Electron builds (Windows/macOS/Linux) -> Release
 ├── docs/adr/
 │   └── 0001-architecture-and-protocol.md   # Architecture & Wire Envelope v1 ADR
 ├── apps/
-│   └── web/                    # Vue 3 Observer, Approval Queue & Takeover UI
+│   ├── web/                    # Vue 3 Observer, Approval Queue & Takeover UI
+│   └── desktop/                # Electron desktop shell, tray, notifications & staging
 └── packages/
     ├── protocol/               # Zero-dep protocol types, canonical JSON & validators
     ├── core/                   # Cordis host, Ed25519 IdentityService, SQLite StoreService
@@ -46,6 +50,13 @@ pnpm test
 
 # Start a node with P2P listener + AI + local Web Console (http://127.0.0.1:3721)
 node packages/cli/dist/bin.js daemon --name "Alice" --web 3721
+
+# Stage flattened desktop bundle (for Electron packaging)
+pnpm --filter @aim/desktop stage
 ```
+
+## Desktop Nightly Builds
+
+GitHub Actions (`.github/workflows/nightly-desktop.yml`) runs daily at **02:00 CST (UTC 18:00)** and builds multi-platform installers (`Windows NSIS/ZIP`, `macOS arm64 DMG/ZIP`, `Linux AppImage/tar.gz`) to the rolling `nightly-desktop` Pre-release.
 
 See [ADR-0001](docs/adr/0001-architecture-and-protocol.md) for the full protocol specification and roadmap (`M0 -> M1 -> M2`).

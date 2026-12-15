@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Setup Node.js 24 LTS
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build workspace
+        run: pnpm build
+
+      - name: Run test suite
+        run: pnpm test
+
+      - name: Stage desktop bundle & verify module resolution
+        shell: bash
+        run: |
+          set -euo pipefail
+          node apps/desktop/scripts/stage-desktop.mjs
+          node -e "
+            import { createRequire } from 'node:module';
+            const req = createRequire(import.meta.url);
+            const iroh = req('./apps/desktop/stage/resources/daemon/node_modules/@number0/iroh');
+            console.log('Staged @number0/iroh OK, keys:', Object.keys(iroh).slice(0, 5));
+          "
