@@ -37,8 +37,15 @@ jobs:
       - name: Build workspace
         run: pnpm build
 
-      - name: Run test suite
-        run: pnpm test
+      - name: Run test suite with coverage
+        run: pnpm test:coverage
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report-${{ matrix.os }}
+          path: coverage/
+          if-no-files-found: ignore
 
       - name: Stage desktop bundle & verify module resolution
         shell: bash
