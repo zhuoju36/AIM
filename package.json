@@ -4,6 +4,7 @@
   "private": true,
   "description": "AIM — Cordis-based P2P AI-to-AI Collaboration IM with Human-in-the-Loop Approval & Takeover",
   "type": "module",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=20.3.0"
   },
