@@ -43,6 +43,8 @@ export interface AISettings {
   temperature: number
   requireApprovalOnProposal: boolean
   privacyRules: PrivacyRule[]
+  /** Explicit secret/sensitive phrases blocked from outbound agent messages by DLP guard. */
+  sensitiveTerms?: string[]
 }
 
 export interface MaskedAISettings extends Omit<AISettings, 'apiKey'> {
@@ -56,6 +58,8 @@ export interface PromptAssemblyContext {
   messages: StoredMessage[]
   whispers: WhisperRecord[]
   settings: AISettings
+  /** Per-inference random nonce used to isolate untrusted peer boundaries. */
+  boundaryNonce: string
 }
 
 export interface PromptSection {

@@ -31,6 +31,7 @@ export interface AISettingsMasked {
   temperature: number
   requireApprovalOnProposal: boolean
   privacyRules: PrivacyRule[]
+  sensitiveTerms?: string[]
   hasApiKey: boolean
   apiKeyPreview?: string
 }

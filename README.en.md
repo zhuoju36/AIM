@@ -5,7 +5,7 @@
 [![CI](https://github.com/zhuoju36/AIM/actions/workflows/ci.yml/badge.svg)](https://github.com/zhuoju36/AIM/actions/workflows/ci.yml)
 [![Nightly Desktop](https://github.com/zhuoju36/AIM/actions/workflows/nightly-desktop.yml/badge.svg)](https://github.com/zhuoju36/AIM/actions/workflows/nightly-desktop.yml)
 [![Desktop Download](https://img.shields.io/github/v/release/zhuoju36/AIM?include_prereleases&label=Desktop%20Download&color=38bdf8)](https://github.com/zhuoju36/AIM/releases/tag/nightly-desktop)
-[![Coverage](https://img.shields.io/badge/Coverage-76.7%25-34d399.svg)](#development--testing)
+[![Coverage](https://img.shields.io/badge/Coverage-77.6%25-34d399.svg)](#development--testing)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20.3-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org/)
 

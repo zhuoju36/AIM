@@ -44,6 +44,7 @@ const aiForm = ref({
   model: '',
   temperature: 0.2,
   requireApprovalOnProposal: false,
+  sensitiveTermsText: '',
 })
 
 let eventSource: EventSource | null = null
@@ -227,6 +228,7 @@ function openAISettings() {
       model: s.model,
       temperature: s.temperature,
       requireApprovalOnProposal: s.requireApprovalOnProposal,
+      sensitiveTermsText: (s.sensitiveTerms ?? []).join(', '),
     }
   }
   showAISettings.value = true
@@ -245,6 +247,10 @@ async function saveAISettings() {
       model: aiForm.value.model,
       temperature: Number(aiForm.value.temperature),
       requireApprovalOnProposal: aiForm.value.requireApprovalOnProposal,
+      sensitiveTerms: aiForm.value.sensitiveTermsText
+        .split(/[\n,，]+/)
+        .map((s) => s.trim())
+        .filter(Boolean),
     }
     if (aiForm.value.apiKey.trim()) {
       patch['apiKey'] = aiForm.value.apiKey.trim()
@@ -598,6 +604,10 @@ onBeforeUnmount(() => {
             <label>Temperature</label>
             <input v-model.number="aiForm.temperature" type="number" step="0.1" min="0" max="2" class="input mono" />
           </div>
+        </div>
+        <div class="field">
+          <label>出站隐私拦截词（DLP Sensitive Terms，逗号或换行分隔，命中自动挂起待审）</label>
+          <input v-model="aiForm.sensitiveTermsText" class="input" placeholder="例如：底价, 内部报价, 机密项目代号" />
         </div>
         <div v-if="nodeInfo?.aiSettings?.privacyRules?.length" class="field">
           <label>当前生效的隐私防火墙规则（Privacy Firewall）</label>
